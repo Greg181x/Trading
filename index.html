@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProTrade Markets | Global CFD Trading Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050810;--bg2:#080d1a;--card:#0d1425;--card2:#111929;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --gold:#e8b84b;--gold2:#f5d07a;--gold3:rgba(232,184,75,0.12);
+  --blue:#1a6fff;--blue2:#4d8fff;--blue3:rgba(26,111,255,0.12);
+  --green:#22c55e;--red:#ef4444;
+  --white:#f0f4ff;--muted:#8899bb;--muted2:rgba(136,153,187,0.5);
+  --font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+  --r:16px;--r2:12px;--r3:8px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-b);font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* ── UTILS ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.tag-gold{background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.25);color:var(--gold)}
+.tag-blue{background:rgba(26,111,255,.1);border:1px solid rgba(26,111,255,.25);color:var(--blue2)}
+.tag-green{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--green)}
+.h1{font-family:var(--font-d);font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.h2{font-family:var(--font-d);font-size:clamp(1.7rem,3vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.h3{font-family:var(--font-d);font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.grad-text{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.muted{color:var(--muted);font-weight:300;line-height:1.75}
+.page{display:none;animation:fadeUp .35s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-b);font-weight:600;font-size:.875rem;border:none;border-radius:var(--r3);cursor:pointer;text-decoration:none;transition:all .2s;padding:9px 20px;line-height:1}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#d4982a);color:#000;font-weight:700}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,184,75,.35)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--white);border-color:var(--border2)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--border2);background:rgba(255,255,255,.04)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),#0e4fcc);color:#fff}
+.btn-blue:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,111,255,.35)}
+.btn-lg{padding:13px 28px;font-size:.95rem;border-radius:10px}
+.btn-sm{padding:6px 14px;font-size:.78rem}
+.btn-full{width:100%}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:66px;background:rgba(5,8,16,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-d);font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--white);display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),var(--blue));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#000;flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links>li{position:relative}
+.nav-links a,.nav-links button{color:var(--muted);font-family:var(--font-b);font-size:.85rem;font-weight:500;padding:7px 13px;border-radius:6px;transition:color .2s,background .2s;display:block;white-space:nowrap;cursor:pointer;background:none;border:none;text-decoration:none}
+.nav-links a:hover,.nav-links button:hover,.nav-links a.active-nav,.nav-links button.active-nav{color:var(--white);background:rgba(255,255,255,.05)}
+.has-drop .dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--card);border:1px solid var(--border);border-radius:12px;min-width:200px;padding:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:600;animation:slideDown .15s ease}
+.has-drop.open .dropdown{display:block}
+.dropdown a,.dropdown button{border-radius:7px;font-size:.82rem;padding:9px 12px;color:var(--muted);width:100%;text-align:left;display:flex;align-items:center;gap:8px;background:none;border:none;font-family:var(--font-b);cursor:pointer;text-decoration:none;transition:all .2s}
+.dropdown a:hover,.dropdown button:hover{color:var(--white);background:rgba(255,255,255,.05)}
+.drop-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── MOBILE DRAWER ── */
+.mobile-drawer{display:none;position:fixed;top:66px;left:0;right:0;bottom:0;background:rgba(8,13,26,.98);backdrop-filter:blur(20px);z-index:490;overflow-y:auto;padding:20px 24px 40px;flex-direction:column;gap:4px}
+.mobile-drawer.open{display:flex}
+.mob-section{font-size:.7rem;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;padding:14px 10px 6px}
+.mob-link{color:var(--muted);font-size:.9rem;font-weight:500;padding:11px 10px;border-radius:8px;transition:all .2s;cursor:pointer;display:flex;align-items:center;gap:10px}
+.mob-link:hover,.mob-link.active-nav{color:var(--white);background:rgba(255,255,255,.05)}
+.mob-divider{height:1px;background:var(--border);margin:8px 0}
+.mob-actions{display:flex;gap:10px;padding:12px 0 0}
+.mob-actions .btn{flex:1}
+
+/* ── TICKER ── */
+.ticker{background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);overflow:hidden;padding:9px 0;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker-track{display:flex;gap:48px;animation:ticker 28s linear infinite;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600}
+.t-name{color:var(--muted)}.t-price{color:var(--white);font-family:var(--font-d)}
+.t-up{color:var(--green)}.t-dn{color:var(--red)}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+.card-hover{transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.35);border-color:var(--border2)}
+.card-top-line::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:0;transition:opacity .25s;border-radius:var(--r) var(--r) 0 0}
+.card-top-line:hover::before{opacity:1}
+.divider{height:1px;background:var(--border);margin:24px 0}
+
+/* ── HERO shared ── */
+.page-hero{padding:120px 0 80px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(26,111,255,.1) 0%,transparent 70%);pointer-events:none}
+.page-hero::after{content:'';position:absolute;bottom:-100px;left:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,184,75,.06) 0%,transparent 70%);pointer-events:none}
+
+/* ── GRID LAYOUTS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+
+/* ── STATS ROW ── */
+.stats-row{display:flex;gap:40px;padding-top:40px;border-top:1px solid var(--border);margin-top:48px;flex-wrap:wrap}
+.stat-v{font-family:var(--font-d);font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat-l{font-size:.75rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── SECTION ── */
+.section{padding:90px 0}
+.section-alt{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.section-dark{background:var(--bg2)}
+.section-header{margin-bottom:56px}
+.section-header.center{text-align:center}
+.section-header.center .muted{margin:0 auto}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,8,16,.88);backdrop-filter:blur(12px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex;animation:fadeUp .2s ease}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;width:100%;max-width:420px;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.modal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:.9rem;transition:all .2s;line-height:1}
+.modal-close:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.modal-tabs{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:22px;gap:4px}
+.modal-tab{flex:1;padding:8px 0;text-align:center;font-size:.83rem;font-weight:600;color:var(--muted);border-radius:7px;cursor:pointer;transition:all .2s;border:none;background:none;font-family:var(--font-b)}
+.modal-tab.active{background:var(--bg);color:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.form-panel{display:none}.form-panel.active{display:block}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.73rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:10px 13px;color:var(--white);font-family:var(--font-b);font-size:.88rem;outline:none;transition:border-color .2s;appearance:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);background:rgba(232,184,75,.04)}
+.form-group input::placeholder{color:var(--muted2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-check{display:flex;align-items:flex-start;gap:9px;margin-bottom:18px;font-size:.76rem;color:var(--muted);line-height:1.55}
+.form-check input[type="checkbox"]{width:15px;height:15px;margin-top:2px;accent-color:var(--gold);flex-shrink:0}
+.form-check a{color:var(--gold);text-decoration:none}.form-check a:hover{text-decoration:underline}
+.modal-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:.73rem}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.modal-footer-text{text-align:center;font-size:.76rem;color:var(--muted);margin-top:14px}
+.modal-footer-text a{color:var(--gold);text-decoration:none;font-weight:600;cursor:pointer}
+.modal-footer-text a:hover{text-decoration:underline}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--card);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:.83rem;z-index:2000;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.1rem;flex-shrink:0}
+.toast-msg{font-weight:600;color:var(--white)}
+.toast-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+
+/* ══════════════════════════════════
+   PAGE: HOME
+══════════════════════════════════ */
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}
+.hero-label{display:inline-flex;align-items:center;gap:8px}
+.hero-label::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;animation:float 6s ease-in-out infinite;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.chart-badge{background:rgba(34,197,94,.15);color:var(--green);font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:100px}
+.mini-chart{width:100%;height:76px;margin:16px 0}
+.mrow{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:rgba(255,255,255,.03);border-radius:7px;border:1px solid var(--border);font-size:.8rem;margin-bottom:8px}
+.float-b{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:11px;padding:11px 15px;font-size:.76rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.float-b.tl{top:20px;left:-20px;animation:float 5s ease-in-out infinite}
+.float-b.br{bottom:30px;right:-16px;animation:float 4s ease-in-out infinite reverse}
+.b-val{font-family:var(--font-d);font-size:.95rem;font-weight:800;color:var(--gold)}
+.b-lbl{color:var(--muted);font-size:.68rem;font-weight:400}
+
+/* markets grid */
+.mkt-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px;position:relative;overflow:hidden;cursor:pointer;transition:all .25s;text-decoration:none;color:inherit;display:block}
+.mkt-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue));opacity:0;transition:opacity .25s}
+.mkt-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.35);border-color:var(--border2)}
+.mkt-card:hover::after{opacity:1}
+.mkt-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px}
+.mkt-footer{display:flex;align-items:center;justify-content:space-between;font-size:.76rem;margin-top:16px}
+.mkt-link{color:var(--gold);font-weight:600}
+
+/* platform mock */
+.platform-mock{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.mock-bar{background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);padding:11px 18px;display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%}.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+.mock-body{padding:18px}
+.mock-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.8rem}
+.mock-row:last-child{border-bottom:none}
+.mock-pair{font-weight:700;font-family:var(--font-d);font-size:.85rem}
+.mock-up{color:var(--green)}.mock-dn{color:var(--red)}
+.bar-chart{margin-top:14px;height:110px;background:rgba(255,255,255,.02);border-radius:9px;border:1px solid var(--border);display:flex;align-items:flex-end;padding:0 8px 8px;gap:3px}
+.bar{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--blue),rgba(26,111,255,.3));transition:height .3s}
+
+/* account cards */
+.acc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;text-align:center;transition:all .25s;position:relative;overflow:hidden}
+.acc-card.feat{border-color:var(--gold);background:linear-gradient(135deg,rgba(232,184,75,.08),var(--card))}
+.acc-card.feat::before{content:'POPULAR';position:absolute;top:10px;right:-18px;background:var(--gold);color:#000;font-size:.58rem;font-weight:800;letter-spacing:.1em;padding:3px 26px;transform:rotate(45deg) translateX(10px)}
+.acc-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.acc-name{font-family:var(--font-d);font-size:.95rem;font-weight:800;margin-bottom:14px;letter-spacing:-.02em}
+.acc-feats{list-style:none;margin-bottom:18px;display:flex;flex-direction:column;gap:7px;text-align:left}
+.acc-feats li{font-size:.73rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.acc-feats li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0}
+.acc-dep{font-family:var(--font-d);font-size:1.2rem;font-weight:800;color:var(--gold)}
+.acc-cta{display:block;margin-top:14px;padding:8px 0;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--white);font-size:.76rem;font-weight:600;text-decoration:none;transition:all .2s;cursor:pointer;width:100%;font-family:var(--font-b)}
+.acc-cta:hover{border-color:var(--gold);color:var(--gold)}
+.acc-card.feat .acc-cta{background:var(--gold);border-color:var(--gold);color:#000}
+.acc-card.feat .acc-cta:hover{background:var(--gold2)}
+
+/* steps */
+.step-num{width:56px;height:56px;background:linear-gradient(135deg,var(--gold),#c4821e);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1.25rem;font-weight:800;color:#000;margin:0 auto 20px;box-shadow:0 8px 24px rgba(232,184,75,.3)}
+.steps-connector{position:absolute;top:28px;left:calc(16.6% + 28px);right:calc(16.6% + 28px);height:1px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--gold));opacity:.3}
+
+/* CTA banner */
+.cta-banner{background:linear-gradient(135deg,rgba(232,184,75,.08),rgba(26,111,255,.08));border:1px solid rgba(232,184,75,.2);border-radius:22px;padding:64px 56px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(232,184,75,.1),transparent 70%)}
+.cta-banner::after{content:'';position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(26,111,255,.08),transparent 70%)}
+.cta-banner>*{position:relative;z-index:1}
+
+/* ══════════════════════════════════
+   PAGE: ABOUT
+══════════════════════════════════ */
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;transition:all .25s}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3);border-color:var(--border2)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--blue3));border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 16px}
+.team-role{font-size:.75rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.team-name{font-family:var(--font-d);font-size:1rem;font-weight:700;margin-bottom:10px}
+.val-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;display:flex;gap:18px;align-items:flex-start;transition:all .2s}
+.val-card:hover{border-color:var(--border2);background:var(--card2)}
+.val-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;background:var(--gold3);border:1px solid rgba(232,184,75,.2)}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:24px;padding-bottom:36px;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:19px;top:40px;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--blue));opacity:.3}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c4821e);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:.75rem;font-weight:800;color:#000;flex-shrink:0;box-shadow:0 4px 16px rgba(232,184,75,.3)}
+.tl-year{font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+/* ══════════════════════════════════
+   PAGE: FAQ
+══════════════════════════════════ */
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:border-color .2s;margin-bottom:8px}
+.faq-item.open{border-color:rgba(232,184,75,.3)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;cursor:pointer;gap:12px}
+.faq-q span{font-weight:600;font-size:.9rem;color:var(--white)}
+.faq-chevron{width:22px;height:22px;background:rgba(255,255,255,.06);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s;font-size:.7rem;color:var(--muted)}
+.faq-item.open .faq-chevron{transform:rotate(180deg);background:var(--gold3);color:var(--gold)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--muted);font-size:.875rem;line-height:1.75}
+.faq-item.open .faq-a{display:block}
+.faq-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.faq-cat{padding:7px 16px;border-radius:100px;font-size:.78rem;font-weight:600;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;background:none}
+.faq-cat:hover{color:var(--white);border-color:var(--border2)}
+.faq-cat.active{background:var(--gold3);border-color:rgba(232,184,75,.3);color:var(--gold)}
+
+/* ══════════════════════════════════
+   PAGE: CONTACT
+══════════════════════════════════ */
+.contact-method{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;transition:all .25s}
+.contact-method:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cm-icon{font-size:2rem;margin-bottom:14px}
+.cm-title{font-family:var(--font-d);font-size:1rem;font-weight:700;margin-bottom:6px}
+.cm-info{font-size:.83rem;color:var(--gold);font-weight:600;margin-bottom:4px}
+.cm-sub{font-size:.76rem;color:var(--muted)}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px}
+.contact-form textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:11px 13px;color:var(--white);font-family:var(--font-b);font-size:.88rem;outline:none;transition:border-color .2s;resize:vertical;min-height:120px}
+.contact-form textarea:focus{border-color:var(--gold);background:rgba(232,184,75,.04)}
+.contact-form textarea::placeholder{color:var(--muted2)}
+
+/* ══════════════════════════════════
+   PAGE: MARKETS detail
+══════════════════════════════════ */
+.market-detail-header{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;margin-bottom:24px}
+.md-pair{font-family:var(--font-d);font-size:1.8rem;font-weight:800;letter-spacing:-.03em}
+.md-price{font-family:var(--font-d);font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin:8px 0 4px}
+.md-change{font-size:.85rem;font-weight:600}
+.md-stats{display:flex;gap:24px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap}
+.md-stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.md-stat-v{font-family:var(--font-d);font-size:.95rem;font-weight:700}
+.market-table{width:100%;border-collapse:collapse}
+.market-table th{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;font-weight:600}
+.market-table td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.85rem}
+.market-table tr:last-child td{border-bottom:none}
+.market-table tr:hover td{background:rgba(255,255,255,.02)}
+.sym{font-family:var(--font-d);font-weight:700;font-size:.9rem}
+.spread-badge{background:rgba(26,111,255,.12);color:var(--blue2);font-size:.7rem;padding:3px 8px;border-radius:100px;font-weight:600}
+
+/* ══════════════════════════════════
+   PAGE: PLATFORM
+══════════════════════════════════ */
+.platform-feature{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:all .2s}
+.platform-feature:hover{border-color:var(--border2);background:var(--card2)}
+.pf-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;background:var(--blue3);border:1px solid rgba(26,111,255,.2)}
+.platform-spec{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.platform-spec:last-child{border-bottom:none}
+.spec-label{color:var(--muted)}
+.spec-val{font-weight:700;font-family:var(--font-d)}
+
+/* ══════════════════════════════════
+   PAGE: TOOLS
+══════════════════════════════════ */
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px;transition:all .25s;position:relative;overflow:hidden}
+.tool-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity .25s}
+.tool-card:hover::before{opacity:1}
+.tool-card.tc-gold::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tool-card.tc-blue::before{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.tool-card.tc-green::before{background:linear-gradient(90deg,var(--green),#86efac)}
+.tc-icon{font-size:2.5rem;margin-bottom:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:16px}
+.cal-day-name{text-align:center;font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;padding:6px 0}
+.cal-day{text-align:center;padding:8px 4px;border-radius:7px;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.cal-day:hover{background:rgba(255,255,255,.05);border-color:var(--border)}
+.cal-day.today{background:var(--gold3);border-color:rgba(232,184,75,.3);color:var(--gold);font-weight:700}
+.cal-day.has-event{position:relative}.cal-day.has-event::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.event-item{background:var(--card2);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:8px;transition:all .2s}
+.event-item:hover{border-color:var(--border2)}
+.event-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ev-high{background:#ef4444}.ev-med{background:#f97316}.ev-low{background:#22c55e}
+.ev-time{font-size:.72rem;color:var(--muted);font-weight:600;min-width:48px}
+.ev-name{font-size:.83rem;font-weight:600;flex:1}
+.ev-curr{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:100px}
+
+/* ══════════════════════════════════
+   PAGE: PARTNERS
+══════════════════════════════════ */
+.partner-tier{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:32px;position:relative;overflow:hidden;transition:all .25s}
+.partner-tier:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.35);border-color:var(--border2)}
+.partner-tier.best{border-color:var(--gold)}
+.partner-tier.best::before{content:'BEST VALUE';position:absolute;top:12px;right:-16px;background:var(--gold);color:#000;font-size:.58rem;font-weight:800;letter-spacing:.1em;padding:3px 24px;transform:rotate(45deg) translateX(8px)}
+.commission-bar{height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden;margin:8px 0}
+.commission-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
+/* ══════════════════════════════════
+   PAGE: COMPLAINTS
+══════════════════════════════════ */
+.step-card-h{display:flex;gap:18px;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;align-items:flex-start;transition:all .2s}
+.step-card-h:hover{border-color:var(--border2)}
+.step-n{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c4821e);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:.9rem;font-weight:800;color:#000;flex-shrink:0}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .grid-5{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual-wrap{display:none}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .grid-2{grid-template-columns:1fr}
+  .features-layout{grid-template-columns:1fr}
+  .stats-row{gap:24px}
+}
+@media(max-width:640px){
+  .container{padding:0 16px}
+  .grid-3{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  .grid-5{grid-template-columns:1fr 1fr}
+  .grid-2{grid-template-columns:1fr}
+  .page-hero{padding:100px 0 60px}
+  .section{padding:64px 0}
+  .cta-banner{padding:40px 24px}
+  .modal{padding:26px 18px}
+  .form-row{grid-template-columns:1fr}
+  .toast{bottom:16px;right:16px;left:16px}
+  .steps-connector{display:none}
+  .cal-grid{grid-template-columns:repeat(7,1fr);gap:2px}
+  .cal-day{padding:6px 2px;font-size:.7rem}
+}
+@media(max-width:400px){
+  .grid-5{grid-template-columns:1fr}
+  .nav-actions .btn-ghost{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px">
+      <div class="logo-icon">PT</div>
+      <span style="font-family:var(--font-d);font-size:1.1rem;font-weight:800">ProTrade</span>
+    </div>
+
+    <div id="loginPanel" class="form-panel active">
+      <div style="font-family:var(--font-d);font-size:1.45rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px">Welcome back</div>
+      <div style="font-size:.83rem;color:var(--muted);margin-bottom:22px">Sign in to your trading account</div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" onclick="switchTab('register')">Create Account</button>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" id="loginEmail"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" id="loginPass"></div>
+      <button class="btn btn-primary btn-full btn-lg" style="margin-bottom:12px" onclick="handleLogin()">Login to Account</button>
+      <div class="modal-divider">or</div>
+      <button class="btn btn-outline btn-full" onclick="handleDemo()">🎮 &nbsp;Try Demo Account Free</button>
+      <div class="modal-footer-text">No account? <a onclick="switchTab('register')">Create one free →</a></div>
+    </div>
+
+    <div id="registerPanel" class="form-panel">
+      <div style="font-family:var(--font-d);font-size:1.45rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px">Create account</div>
+      <div style="font-size:.83rem;color:var(--muted);margin-bottom:22px">Start trading in minutes — it's free</div>
+      <div class="modal-tabs">
+        <button class="modal-tab" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab active" onclick="switchTab('register')">Create Account</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John" id="regFirst"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" id="regLast"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" id="regEmail"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 characters" id="regPass"></div>
+      <div class="form-group">
+        <label>Account Type</label>
+        <select id="regType">
+          <option value="">Select account...</option>
+          <option>Classic — $250 min</option>
+          <option>Silver — $1,000 min</option>
+          <option selected>Gold — $5,000 min ⭐</option>
+          <option>Platinum — $25,000 min</option>
+          <option>VIP — $100,000 min</option>
+        </select>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="agreeTerms">
+        <span>I agree to the <a onclick="navigate('legal')">Terms & Conditions</a> and understand the risks of CFD trading.</span>
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="handleRegister()">Open Free Account →</button>
+      <div class="modal-footer-text">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <div><div class="toast-msg" id="toastMsg"></div><div class="toast-sub" id="toastSub"></div></div>
+</div>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="mob-link" onclick="navigate('home');closeMobile()" style="font-weight:700;color:var(--white)">🏠 &nbsp;Home</div>
+  <div class="mob-divider"></div>
+  <div class="mob-section">About</div>
+  <div class="mob-link" onclick="navigate('about');closeMobile()">ℹ️ &nbsp;About Us</div>
+  <div class="mob-link" onclick="navigate('faq');closeMobile()">❓ &nbsp;FAQ</div>
+  <div class="mob-link" onclick="navigate('contact');closeMobile()">📩 &nbsp;Contact</div>
+  <div class="mob-link" onclick="navigate('complaints');closeMobile()">📋 &nbsp;Complaints</div>
+  <div class="mob-divider"></div>
+  <div class="mob-section">Accounts</div>
+  <div class="mob-link" onclick="openRegisterWithAccount('Classic');closeMobile()">🥉 &nbsp;Classic — $250</div>
+  <div class="mob-link" onclick="openRegisterWithAccount('Silver');closeMobile()">🥈 &nbsp;Silver — $1,000</div>
+  <div class="mob-link" onclick="openRegisterWithAccount('Gold');closeMobile()">🥇 &nbsp;Gold — $5,000 ⭐</div>
+  <div class="mob-link" onclick="openRegisterWithAccount('Platinum');closeMobile()">💎 &nbsp;Platinum — $25,000</div>
+  <div class="mob-link" onclick="openRegisterWithAccount('VIP');closeMobile()">👑 &nbsp;VIP — $100,000</div>
+  <div class="mob-divider"></div>
+  <div class="mob-section">Markets</div>
+  <div class="mob-link" onclick="navigate('markets-forex');closeMobile()">💱 &nbsp;Forex</div>
+  <div class="mob-link" onclick="navigate('markets-indices');closeMobile()">📊 &nbsp;Indices</div>
+  <div class="mob-link" onclick="navigate('markets-crypto');closeMobile()">₿ &nbsp;Cryptocurrency</div>
+  <div class="mob-link" onclick="navigate('markets-commodities');closeMobile()">🛢️ &nbsp;Commodities</div>
+  <div class="mob-link" onclick="navigate('markets-metals');closeMobile()">🏆 &nbsp;Metals</div>
+  <div class="mob-link" onclick="navigate('markets-shares');closeMobile()">🏢 &nbsp;Shares</div>
+  <div class="mob-divider"></div>
+  <div class="mob-link" onclick="navigate('platform');closeMobile()">🖥️ &nbsp;Platform</div>
+  <div class="mob-section">Tools</div>
+  <div class="mob-link" onclick="navigate('calendar');closeMobile()">📅 &nbsp;Economic Calendar</div>
+  <div class="mob-link" onclick="navigate('charts');closeMobile()">📈 &nbsp;Chart Analysis</div>
+  <div class="mob-link" onclick="navigate('trading-central');closeMobile()">🎯 &nbsp;Trading Central</div>
+  <div class="mob-divider"></div>
+  <div class="mob-link" onclick="navigate('partners');closeMobile()">🤝 &nbsp;Partners</div>
+  <div class="mob-divider"></div>
+  <div class="mob-actions">
+    <button class="btn btn-ghost" onclick="openLogin();closeMobile()">Login</button>
+    <button class="btn btn-primary" onclick="openRegister();closeMobile()">Create Account</button>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="logo" onclick="navigate('home')">
+    <div class="logo-icon">PT</div>
+    ProTrade
+  </div>
+
+  <ul class="nav-links">
+    <li><button onclick="navigate('home')">Home</button></li>
+    <li class="has-drop">
+      <button onclick="toggleDrop(this)">About ▾</button>
+      <div class="dropdown">
+        <button onclick="navigate('about');closeDrop()"><span class="drop-icon" style="background:var(--blue3)">ℹ️</span>About Us</button>
+        <button onclick="navigate('faq');closeDrop()"><span class="drop-icon" style="background:var(--gold3)">❓</span>FAQ</button>
+        <button onclick="navigate('contact');closeDrop()"><span class="drop-icon" style="background:rgba(34,197,94,.1)">📩</span>Contact</button>
+        <button onclick="navigate('complaints');closeDrop()"><span class="drop-icon" style="background:rgba(239,68,68,.1)">📋</span>Complaints</button>
+      </div>
+    </li>
+    <li class="has-drop">
+      <button onclick="toggleDrop(this)">Accounts ▾</button>
+      <div class="dropdown">
+        <button onclick="openRegisterWithAccount('Classic');closeDrop()"><span class="drop-icon" style="background:rgba(180,180,180,.1)">🥉</span>Classic</button>
+        <button onclick="openRegisterWithAccount('Silver');closeDrop()"><span class="drop-icon" style="background:rgba(180,180,180,.1)">🥈</span>Silver</button>
+        <button onclick="openRegisterWithAccount('Gold');closeDrop()"><span class="drop-icon" style="background:var(--gold3)">🥇</span>Gold <span style="font-size:.68rem;color:var(--gold);font-weight:700;margin-left:4px">★ Popular</span></button>
+        <button onclick="openRegisterWithAccount('Platinum');closeDrop()"><span class="drop-icon" style="background:var(--blue3)">💎</span>Platinum</button>
+        <button onclick="openRegisterWithAccount('VIP');closeDrop()"><span class="drop-icon" style="background:rgba(168,85,247,.1)">👑</span>VIP</button>
+      </div>
+    </li>
+    <li class="has-drop">
+      <button onclick="toggleDrop(this)">Markets ▾</button>
+      <div class="dropdown" style="min-width:220px">
+        <button onclick="navigate('markets-forex');closeDrop()"><span class="drop-icon" style="background:var(--gold3)">💱</span>Forex</button>
+        <button onclick="navigate('markets-indices');closeDrop()"><span class="drop-icon" style="background:rgba(168,85,247,.1)">📊</span>Indices</button>
+        <button onclick="navigate('markets-crypto');closeDrop()"><span class="drop-icon" style="background:var(--blue3)">₿</span>Cryptocurrency</button>
+        <button onclick="navigate('markets-commodities');closeDrop()"><span class="drop-icon" style="background:rgba(245,158,11,.1)">🛢️</span>Commodities</button>
+        <button onclick="navigate('markets-metals');closeDrop()"><span class="drop-icon" style="background:rgba(34,197,94,.1)">🏆</span>Metals</button>
+        <button onclick="navigate('markets-shares');closeDrop()"><span class="drop-icon" style="background:rgba(239,68,68,.1)">🏢</span>Shares</button>
+      </div>
+    </li>
+    <li><button onclick="navigate('platform')">Platform</button></li>
+    <li class="has-drop">
+      <button onclick="toggleDrop(this)">Tools ▾</button>
+      <div class="dropdown">
+        <button onclick="navigate('calendar');closeDrop()"><span class="drop-icon" style="background:var(--blue3)">📅</span>Economic Calendar</button>
+        <button onclick="navigate('charts');closeDrop()"><span class="drop-icon" style="background:rgba(34,197,94,.1)">📈</span>Chart Analysis</button>
+        <button onclick="navigate('trading-central');closeDrop()"><span class="drop-icon" style="background:var(--gold3)">🎯</span>Trading Central</button>
+      </div>
+    </li>
+    <li><button onclick="navigate('partners')">Partners</button></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="btn btn-ghost" onclick="openLogin()">Login</button>
+    <button class="btn btn-primary" onclick="openRegister()">Create Account</button>
+  </div>
+</nav>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" style="margin-top:66px">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="tag tag-gold hero-label" style="margin-bottom:24px">Live Markets · 160+ Assets</div>
+          <h1 class="h1" style="margin-bottom:22px">Trade the world's<br><span class="grad-text">hottest markets</span><br>with confidence</h1>
+          <p class="muted" style="max-width:480px;margin-bottom:36px;font-size:1.02rem">ProTrade gives you access to global CFD markets — Forex, Crypto, Indices, Commodities, Metals and Shares — with tight spreads, fast execution, and zero hidden commissions.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-lg" onclick="openRegister()">Start Trading Now</button>
+            <button class="btn btn-outline btn-lg" onclick="navigate('markets-forex')">View Markets</button>
+          </div>
+          <div class="stats-row">
+            <div><div class="stat-v">160+</div><div class="stat-l">Tradeable Assets</div></div>
+            <div><div class="stat-v">1:400</div><div class="stat-l">Max Leverage</div></div>
+            <div><div class="stat-v">24/7</div><div class="stat-l">Live Support</div></div>
+            <div><div class="stat-v">$2B+</div><div class="stat-l">Monthly Volume</div></div>
+          </div>
+        </div>
+        <div class="hero-visual-wrap" style="position:relative;display:flex;align-items:center;justify-content:center">
+          <div class="float-b tl"><div style="font-size:1.1rem;margin-bottom:2px">📈</div><div class="b-val">+2.43%</div><div class="b-lbl">BTC/USD Today</div></div>
+          <div class="chart-card" style="max-width:460px;width:100%">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <span style="font-family:var(--font-d);font-size:1.05rem;font-weight:700">EUR / USD</span>
+              <span class="chart-badge">▲ LIVE</span>
+            </div>
+            <div style="font-family:var(--font-d);font-size:1.9rem;font-weight:800;letter-spacing:-.04em">1.08432</div>
+            <div style="font-size:.8rem;color:var(--green);margin:4px 0 0">▲ +0.00194 (+0.18%)</div>
+            <svg class="mini-chart" viewBox="0 0 420 76" preserveAspectRatio="none">
+              <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a6fff" stop-opacity=".25"/><stop offset="100%" stop-color="#1a6fff" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 58 L30 53 L60 56 L90 43 L120 48 L150 36 L180 40 L210 28 L240 33 L270 20 L300 26 L330 16 L360 22 L390 13 L420 10" stroke="#1a6fff" stroke-width="2" fill="none"/>
+              <path d="M0 58 L30 53 L60 56 L90 43 L120 48 L150 36 L180 40 L210 28 L240 33 L270 20 L300 26 L330 16 L360 22 L390 13 L420 10 L420 76 L0 76 Z" fill="url(#cg)"/>
+            </svg>
+            <div class="mrow"><span style="font-weight:600">GBP/USD</span><span style="color:var(--muted)">1.26710</span><span style="color:var(--red);font-weight:600">▼ -0.09%</span></div>
+            <div class="mrow"><span style="font-weight:600">Gold XAU</span><span style="color:var(--muted)">2,341.50</span><span style="color:var(--green);font-weight:600">▲ +0.62%</span></div>
+            <div class="mrow" style="margin-bottom:0"><span style="font-weight:600">BTC/USD</span><span style="color:var(--muted)">67,430</span><span style="color:var(--green);font-weight:600">▲ +2.43%</span></div>
+          </div>
+          <div class="float-b br"><div style="font-size:1.1rem;margin-bottom:2px">🔒</div><div class="b-val">Regulated</div><div class="b-lbl">FSCA Licensed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Markets -->
+  <div class="section section-alt">
+    <div class="container">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px;gap:20px;flex-wrap:wrap">
+        <div><div class="tag tag-blue">Markets</div><h2 class="h2">All the best trading<br>opportunities at your feet</h2></div>
+        <button class="btn btn-ghost" onclick="navigate('markets-forex')">See all markets →</button>
+      </div>
+      <div class="grid-3">
+        <div class="mkt-card" onclick="navigate('markets-forex')"><div class="mkt-icon" style="background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.2)">💱</div><h3 class="h3" style="margin-bottom:8px">Forex</h3><p class="muted" style="font-size:.82rem">Trade major, minor, and exotic currency pairs around the clock with tight spreads.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">50+ pairs</span><span class="mkt-link">Trade →</span></div></div>
+        <div class="mkt-card" onclick="navigate('markets-crypto')"><div class="mkt-icon" style="background:rgba(26,111,255,.1);border:1px solid rgba(26,111,255,.2)">₿</div><h3 class="h3" style="margin-bottom:8px">Cryptocurrency</h3><p class="muted" style="font-size:.82rem">Speculate on Bitcoin, Ethereum, and 20+ altcoins with leverage and no wallet needed.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">20+ coins</span><span class="mkt-link">Trade →</span></div></div>
+        <div class="mkt-card" onclick="navigate('markets-indices')"><div class="mkt-icon" style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.2)">📊</div><h3 class="h3" style="margin-bottom:8px">Indices</h3><p class="muted" style="font-size:.82rem">Trade US30, NASDAQ, DAX40 and major global indices with competitive conditions.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">30+ indices</span><span class="mkt-link">Trade →</span></div></div>
+        <div class="mkt-card" onclick="navigate('markets-metals')"><div class="mkt-icon" style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)">🏆</div><h3 class="h3" style="margin-bottom:8px">Metals</h3><p class="muted" style="font-size:.82rem">Gold, Silver, Platinum and industrial metals for safe-haven and portfolio exposure.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">8 metals</span><span class="mkt-link">Trade →</span></div></div>
+        <div class="mkt-card" onclick="navigate('markets-commodities')"><div class="mkt-icon" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)">🛢️</div><h3 class="h3" style="margin-bottom:8px">Commodities</h3><p class="muted" style="font-size:.82rem">Oil, gas and agricultural commodities — capitalize on global supply and demand.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">15+ commodities</span><span class="mkt-link">Trade →</span></div></div>
+        <div class="mkt-card" onclick="navigate('markets-shares')"><div class="mkt-icon" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2)">🏢</div><h3 class="h3" style="margin-bottom:8px">Shares</h3><p class="muted" style="font-size:.82rem">CFDs on Apple, Tesla, Amazon and 400+ of the world's biggest companies.</p><div class="mkt-footer"><span style="color:var(--muted);font-size:.76rem">400+ shares</span><span class="mkt-link">Trade →</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform -->
+  <div class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="tag tag-blue">Our Platform</div>
+          <h2 class="h2" style="margin-bottom:14px">Design your individual<br>trading experience</h2>
+          <p class="muted" style="margin-bottom:32px">Intuitive interface built for every type of trader — from first trade to full-time professional.</p>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:14px;padding:18px;border-radius:11px;border:1px solid transparent;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.025)';this.style.borderColor='var(--border)'" onmouseout="this.style.background='';this.style.borderColor='transparent'">
+              <div style="width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--gold3);border:1px solid rgba(232,184,75,.2)">⚡</div>
+              <div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:3px">Lightning-Fast Execution</h4><p style="font-size:.8rem;color:var(--muted)">Market and pending orders executed in milliseconds with one-click trading.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;padding:18px;border-radius:11px;border:1px solid transparent;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.025)';this.style.borderColor='var(--border)'" onmouseout="this.style.background='';this.style.borderColor='transparent'">
+              <div style="width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--gold3);border:1px solid rgba(232,184,75,.2)">🛡️</div>
+              <div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:3px">Advanced Risk Management</h4><p style="font-size:.8rem;color:var(--muted)">Stop Loss, Take Profit, and Trailing Stop on every trade automatically.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;padding:18px;border-radius:11px;border:1px solid transparent;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.025)';this.style.borderColor='var(--border)'" onmouseout="this.style.background='';this.style.borderColor='transparent'">
+              <div style="width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--gold3);border:1px solid rgba(232,184,75,.2)">📱</div>
+              <div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:3px">Trade Anywhere</h4><p style="font-size:.8rem;color:var(--muted)">Browser-based WebTrader — no downloads, works on any device.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;padding:18px;border-radius:11px;border:1px solid transparent;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.025)';this.style.borderColor='var(--border)'" onmouseout="this.style.background='';this.style.borderColor='transparent'">
+              <div style="width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:var(--gold3);border:1px solid rgba(232,184,75,.2)">📚</div>
+              <div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:3px">Free Demo Account</h4><p style="font-size:.8rem;color:var(--muted)">Practice with $100,000 virtual funds. Zero risk, full platform experience.</p></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:28px" onclick="navigate('platform')">Open Web Trader →</button>
+        </div>
+        <div class="platform-mock">
+          <div class="mock-bar"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div><span style="font-size:.72rem;color:var(--muted);margin-left:8px">ProTrade WebTrader</span></div>
+          <div class="mock-body">
+            <div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Market Watch</div>
+            <div class="mock-row"><span class="mock-pair">EUR/USD</span><span>1.08421</span><span>1.08443</span><span style="color:var(--muted);font-size:.73rem">2.2 pip</span><span class="mock-up">+0.18%</span></div>
+            <div class="mock-row"><span class="mock-pair">GBP/USD</span><span>1.26698</span><span>1.26722</span><span style="color:var(--muted);font-size:.73rem">2.4 pip</span><span class="mock-dn">-0.09%</span></div>
+            <div class="mock-row"><span class="mock-pair">XAU/USD</span><span>2341.10</span><span>2341.90</span><span style="color:var(--muted);font-size:.73rem">0.80</span><span class="mock-up">+0.62%</span></div>
+            <div class="mock-row"><span class="mock-pair">BTC/USD</span><span>67,380</span><span>67,480</span><span style="color:var(--muted);font-size:.73rem">100</span><span class="mock-up">+2.43%</span></div>
+            <div class="mock-row"><span class="mock-pair">US30</span><span>38,440</span><span>38,460</span><span style="color:var(--muted);font-size:.73rem">20</span><span class="mock-up">+0.31%</span></div>
+            <div class="bar-chart" id="barChartHome"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accounts -->
+  <div class="section section-dark">
+    <div class="container">
+      <div class="section-header center">
+        <div class="tag tag-blue" style="margin:0 auto 18px">Trading Accounts</div>
+        <h2 class="h2" style="margin-bottom:12px">Choose your account tier</h2>
+        <p class="muted">From beginner to professional — find the account that fits your goals.</p>
+      </div>
+      <div class="grid-5">
+        <div class="acc-card"><div style="font-size:1.8rem;margin-bottom:10px">🥉</div><div class="acc-name">Classic</div><ul class="acc-feats"><li>Leverage up to 1:200</li><li>24/5 Support</li><li>Demo Account</li><li>Basic Education</li></ul><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Min. Deposit</div><div class="acc-dep">$250</div><button class="acc-cta" onclick="openRegisterWithAccount('Classic')">Get Started</button></div>
+        <div class="acc-card"><div style="font-size:1.8rem;margin-bottom:10px">🥈</div><div class="acc-name">Silver</div><ul class="acc-feats"><li>Leverage up to 1:300</li><li>24/5 Priority Support</li><li>Market Alerts</li><li>Weekly Webinars</li></ul><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Min. Deposit</div><div class="acc-dep">$1,000</div><button class="acc-cta" onclick="openRegisterWithAccount('Silver')">Get Started</button></div>
+        <div class="acc-card feat"><div style="font-size:1.8rem;margin-bottom:10px">🥇</div><div class="acc-name">Gold</div><ul class="acc-feats"><li>Leverage up to 1:400</li><li>Personal Account Manager</li><li>Daily Market Analysis</li><li>Trading Central Access</li></ul><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Min. Deposit</div><div class="acc-dep">$5,000</div><button class="acc-cta" onclick="openRegisterWithAccount('Gold')">Get Started</button></div>
+        <div class="acc-card"><div style="font-size:1.8rem;margin-bottom:10px">💎</div><div class="acc-name">Platinum</div><ul class="acc-feats"><li>Leverage up to 1:400</li><li>Senior Account Manager</li><li>Tighter Spreads</li><li>Priority Withdrawals</li></ul><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Min. Deposit</div><div class="acc-dep">$25,000</div><button class="acc-cta" onclick="openRegisterWithAccount('Platinum')">Get Started</button></div>
+        <div class="acc-card"><div style="font-size:1.8rem;margin-bottom:10px">👑</div><div class="acc-name">VIP</div><ul class="acc-feats"><li>Leverage up to 1:400</li><li>Dedicated VIP Desk</li><li>Exclusive Conditions</li><li>Custom Solutions</li></ul><div style="font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Min. Deposit</div><div class="acc-dep">$100,000</div><button class="acc-cta" onclick="openRegisterWithAccount('VIP')">Get Started</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div class="section" style="text-align:center">
+    <div class="container">
+      <div class="tag tag-gold" style="margin:0 auto 18px">Get Started</div>
+      <h2 class="h2" style="margin-bottom:12px">Three steps to your first trade</h2>
+      <p class="muted" style="margin:0 auto 56px;max-width:460px">No bureaucracy, no waiting. Be trading in minutes.</p>
+      <div class="grid-3" style="position:relative">
+        <div class="steps-connector"></div>
+        <div><div class="step-num">1</div><h3 class="h3" style="margin-bottom:8px">Create Your Account</h3><p class="muted" style="font-size:.875rem;max-width:240px;margin:0 auto">Register in under 2 minutes with simple KYC verification.</p></div>
+        <div><div class="step-num">2</div><h3 class="h3" style="margin-bottom:8px">Fund Your Account</h3><p class="muted" style="font-size:.875rem;max-width:240px;margin:0 auto">Deposit via bank transfer, credit card, or e-wallets quickly.</p></div>
+        <div><div class="step-num">3</div><h3 class="h3" style="margin-bottom:8px">Start Trading</h3><p class="muted" style="font-size:.875rem;max-width:240px;margin:0 auto">Access 160+ assets with tight spreads and full support.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="h2" style="margin-bottom:14px">Ready to trade the <span class="grad-text">global markets?</span></h2>
+        <p class="muted" style="margin:0 auto 32px;max-width:480px">Join thousands of traders worldwide. Open your free account in minutes.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" onclick="openRegister()">Open Free Account</button>
+          <button class="btn btn-outline btn-lg" onclick="handleDemo()">Try Demo First</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:56px 0 28px">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:44px;gap:40px">
+        <div>
+          <div class="logo" style="margin-bottom:14px"><div class="logo-icon">PT</div>ProTrade Markets</div>
+          <p class="muted" style="font-size:.8rem;max-width:280px;margin-bottom:20px">A global CFD trading platform giving retail and professional traders access to world financial markets.</p>
+          <div style="display:flex;gap:8px">
+            <button onclick="showToast('𝕏','Twitter / X','Opening social page...')" style="width:34px;height:34px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:.8rem;transition:all .2s" onmouseover="this.style.borderColor='var(--border2)';this.style.color='var(--white)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">𝕏</button>
+            <button onclick="showToast('in','LinkedIn','Opening LinkedIn...')" style="width:34px;height:34px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:.8rem;transition:all .2s" onmouseover="this.style.borderColor='var(--border2)';this.style.color='var(--white)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">in</button>
+            <button onclick="showToast('t','Telegram','Opening Telegram...')" style="width:34px;height:34px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:.8rem;transition:all .2s" onmouseover="this.style.borderColor='var(--border2)';this.style.color='var(--white)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">t</button>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-d);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px">Markets</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button onclick="navigate('markets-forex')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Forex Trading</button>
+            <button onclick="navigate('markets-crypto')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Cryptocurrency</button>
+            <button onclick="navigate('markets-indices')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Indices</button>
+            <button onclick="navigate('markets-commodities')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Commodities</button>
+            <button onclick="navigate('markets-metals')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Metals</button>
+            <button onclick="navigate('markets-shares')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Shares</button>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-d);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px">Accounts</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button onclick="openRegisterWithAccount('Classic')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Classic Account</button>
+            <button onclick="openRegisterWithAccount('Silver')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Silver Account</button>
+            <button onclick="openRegisterWithAccount('Gold')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Gold Account</button>
+            <button onclick="openRegisterWithAccount('Platinum')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Platinum Account</button>
+            <button onclick="openRegisterWithAccount('VIP')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">VIP Account</button>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-d);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px">Company</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button onclick="navigate('about')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">About Us</button>
+            <button onclick="navigate('faq')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">FAQ</button>
+            <button onclick="navigate('contact')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Contact Us</button>
+            <button onclick="navigate('partners')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Become a Partner</button>
+            <button onclick="navigate('complaints')" style="background:none;border:none;color:var(--muted);font-family:var(--font-b);font-size:.8rem;text-align:left;cursor:pointer;padding:0;transition:color .2s" onmouseover="this.style.color='var(--white)'" onmouseout="this.style.color='var(--muted)'">Complaints</button>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <p style="font-size:.7rem;color:var(--muted2);line-height:1.65;max-width:680px"><strong style="color:var(--muted)">Risk Warning:</strong> Trading leveraged products such as Forex and CFDs carries significant risk to your capital and may not be suitable for all investors. Please ensure you fully understand the risks before trading. Past performance is not indicative of future results. ProTrade Markets does not offer services to residents of certain jurisdictions. This site is for informational purposes only and does not constitute financial advice.</p>
+        <div style="font-size:.73rem;color:var(--muted);white-space:nowrap">© 2026 ProTrade Markets</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: ABOUT
+════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-blue">About Us</div>
+      <h1 class="h1" style="margin-bottom:20px;max-width:680px">Built by traders,<br>for <span class="grad-text">traders</span></h1>
+      <p class="muted" style="max-width:560px;font-size:1.05rem">ProTrade was founded with a single mission: to give every trader — regardless of experience or capital — access to the same professional-grade tools previously reserved for institutional players.</p>
+      <div class="stats-row">
+        <div><div class="stat-v">2018</div><div class="stat-l">Founded</div></div>
+        <div><div class="stat-v">180K+</div><div class="stat-l">Active Clients</div></div>
+        <div><div class="stat-v">47</div><div class="stat-l">Countries</div></div>
+        <div><div class="stat-v">$2.3B</div><div class="stat-l">Monthly Volume</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-alt">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:60px">
+        <div>
+          <div class="tag tag-gold">Our Mission</div>
+          <h2 class="h2" style="margin-bottom:16px">Democratizing access to global financial markets</h2>
+          <p class="muted" style="margin-bottom:18px">We believe every person deserves access to the same financial opportunities as the world's largest institutions. Our platform bridges the gap between retail traders and the global markets.</p>
+          <p class="muted">From our headquarters in Cape Town, South Africa, we serve clients across 47 countries with a team of 200+ financial professionals dedicated to your trading success.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="val-card"><div class="val-icon">🎯</div><div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:4px">Precision</h4><p style="font-size:.78rem;color:var(--muted)">Tight spreads and fast execution on every trade</p></div></div>
+          <div class="val-card"><div class="val-icon" style="background:var(--blue3);border-color:rgba(26,111,255,.2)">🔒</div><div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:4px">Security</h4><p style="font-size:.78rem;color:var(--muted)">FSCA regulated with client funds fully segregated</p></div></div>
+          <div class="val-card"><div class="val-icon" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2)">🌍</div><div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:4px">Access</h4><p style="font-size:.78rem;color:var(--muted)">160+ instruments across all global markets</p></div></div>
+          <div class="val-card"><div class="val-icon" style="background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.2)">🤝</div><div><h4 style="font-family:var(--font-d);font-size:.9rem;font-weight:700;margin-bottom:4px">Support</h4><p style="font-size:.78rem;color:var(--muted)">Dedicated account managers for every tier</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="tag tag-blue" style="margin-bottom:40px">Our Story</div>
+      <div class="grid-2" style="gap:60px">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot">18</div><div><div class="tl-year">2018</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px">Company Founded</h4><p style="font-size:.83rem;color:var(--muted)">ProTrade Markets launched in Cape Town with a team of 12 passionate traders and technologists, obtaining FSCA regulatory approval within the first year.</p></div></div>
+          <div class="tl-item"><div class="tl-dot">20</div><div><div class="tl-year">2020</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px">Platform 2.0 Launch</h4><p style="font-size:.83rem;color:var(--muted)">Complete rebuild of our WebTrader platform. Introduced one-click trading, advanced charting, and mobile-first design. Client base grew 340% in 18 months.</p></div></div>
+          <div class="tl-item"><div class="tl-dot">22</div><div><div class="tl-year">2022</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px">Global Expansion</h4><p style="font-size:.83rem;color:var(--muted)">Expanded to 47 countries across Africa, Europe, and Asia. Launched dedicated VIP desk and institutional-grade account management services.</p></div></div>
+          <div class="tl-item"><div class="tl-dot">24</div><div><div class="tl-year">2024</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px">$2B Monthly Volume</h4><p style="font-size:.83rem;color:var(--muted)">Surpassed $2 billion in monthly trading volume. Launched AI-powered market analysis tools and expanded our instrument count to 160+.</p></div></div>
+        </div>
+        <div>
+          <h3 class="h3" style="margin-bottom:20px">Leadership Team</h3>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:16px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--blue3));border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">👨‍💼</div>
+              <div><div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em">CEO & Co-Founder</div><div style="font-family:var(--font-d);font-weight:700;font-size:.95rem">Michael van der Berg</div><div style="font-size:.76rem;color:var(--muted);margin-top:2px">15 years in institutional trading & fintech</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--blue3));border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">👩‍💼</div>
+              <div><div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em">CTO & Co-Founder</div><div style="font-family:var(--font-d);font-weight:700;font-size:.95rem">Sarah Okonkwo</div><div style="font-size:.76rem;color:var(--muted);margin-top:2px">Ex-Goldman Sachs, MIT Computer Science</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--blue3));border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0">👨‍💻</div>
+              <div><div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Chief Risk Officer</div><div style="font-family:var(--font-d);font-weight:700;font-size:.95rem">James Petersen</div><div style="font-size:.76rem;color:var(--muted);margin-top:2px">20 years risk management, FRM certified</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-dark" style="text-align:center">
+    <div class="container">
+      <h2 class="h2" style="margin-bottom:12px">Join the ProTrade <span class="grad-text">community</span></h2>
+      <p class="muted" style="margin:0 auto 32px;max-width:420px">Be part of a growing global community of traders achieving their financial goals.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="openRegister()">Open Free Account</button>
+        <button class="btn btn-ghost btn-lg" onclick="navigate('contact')">Contact Our Team</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: FAQ
+════════════════════════════ -->
+<div id="page-faq" class="page">
+  <div class="page-hero">
+    <div class="container" style="max-width:800px">
+      <div class="tag tag-blue">FAQ</div>
+      <h1 class="h1" style="margin-bottom:16px">Frequently Asked<br><span class="grad-text">Questions</span></h1>
+      <p class="muted" style="font-size:1.02rem">Find quick answers to the most common questions about ProTrade Markets, accounts, and trading.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container" style="max-width:800px">
+      <div class="faq-cats" id="faqCats">
+        <button class="faq-cat active" onclick="filterFaq('all',this)">All</button>
+        <button class="faq-cat" onclick="filterFaq('accounts',this)">Accounts</button>
+        <button class="faq-cat" onclick="filterFaq('trading',this)">Trading</button>
+        <button class="faq-cat" onclick="filterFaq('funds',this)">Deposits & Withdrawals</button>
+        <button class="faq-cat" onclick="filterFaq('platform',this)">Platform</button>
+        <button class="faq-cat" onclick="filterFaq('regulation',this)">Regulation</button>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: CONTACT
+════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-blue">Contact Us</div>
+      <h1 class="h1" style="margin-bottom:16px">We're here to <span class="grad-text">help</span></h1>
+      <p class="muted" style="max-width:500px;font-size:1.02rem">Our team of trading specialists is available 24/5 to assist you with any questions or issues.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:56px">
+        <div class="contact-method"><div class="cm-icon">💬</div><div class="cm-title">Live Chat</div><div class="cm-info">Available 24/5</div><div class="cm-sub">Instant response from our team</div><button class="btn btn-primary" style="margin-top:18px;width:100%" onclick="showToast('💬','Live Chat','Connecting you to a support agent...')">Start Chat</button></div>
+        <div class="contact-method"><div class="cm-icon">📧</div><div class="cm-title">Email Support</div><div class="cm-info">support@protrade.com</div><div class="cm-sub">Response within 2 business hours</div><button class="btn btn-outline" style="margin-top:18px;width:100%" onclick="showToast('📧','Email','Opening email client...')">Send Email</button></div>
+        <div class="contact-method"><div class="cm-icon">📞</div><div class="cm-title">Phone</div><div class="cm-info">+27 21 555 0100</div><div class="cm-sub">Mon–Fri, 08:00–20:00 SAST</div><button class="btn btn-outline" style="margin-top:18px;width:100%" onclick="showToast('📞','Phone','Dialing +27 21 555 0100...')">Call Now</button></div>
+      </div>
+      <div class="grid-2" style="gap:40px;align-items:start">
+        <div class="contact-form">
+          <h3 class="h3" style="margin-bottom:6px">Send us a message</h3>
+          <p class="muted" style="font-size:.83rem;margin-bottom:28px">Fill in the form and we'll get back to you within 2 hours.</p>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+          <div class="form-group"><label>Subject</label>
+            <select><option>Account question</option><option>Deposit / Withdrawal</option><option>Technical issue</option><option>Partnership enquiry</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Describe your question or issue in detail..."></textarea></div>
+          <button class="btn btn-primary btn-full btn-lg" onclick="showToast('✅','Message sent!','We\'ll reply within 2 business hours.')">Send Message</button>
+        </div>
+        <div>
+          <h3 class="h3" style="margin-bottom:20px">Office Locations</h3>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)"><div style="font-size:.7rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Headquarters</div><div style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Cape Town, South Africa</div><div style="font-size:.8rem;color:var(--muted)">14 Adderley Street, Cape Town CBD<br>Western Cape, 8001</div></div>
+            <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)"><div style="font-size:.7rem;color:var(--blue2);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Europe</div><div style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">London, United Kingdom</div><div style="font-size:.8rem;color:var(--muted)">1 Canada Square, Canary Wharf<br>London E14 5AB</div></div>
+            <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)"><div style="font-size:.7rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Asia Pacific</div><div style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Dubai, UAE</div><div style="font-size:.8rem;color:var(--muted)">DIFC Gate Building, Level 4<br>Dubai International Financial Centre</div></div>
+          </div>
+          <div style="margin-top:24px;padding:20px;background:var(--gold3);border:1px solid rgba(232,184,75,.2);border-radius:var(--r2)">
+            <div style="font-family:var(--font-d);font-weight:700;margin-bottom:6px;font-size:.9rem">⚡ Priority Support</div>
+            <div style="font-size:.78rem;color:var(--muted)">Gold, Platinum and VIP account holders have access to dedicated senior account managers available directly via WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: COMPLAINTS
+════════════════════════════ -->
+<div id="page-complaints" class="page">
+  <div class="page-hero">
+    <div class="container" style="max-width:780px">
+      <div class="tag tag-blue">Complaints</div>
+      <h1 class="h1" style="margin-bottom:16px">Complaints <span class="grad-text">Procedure</span></h1>
+      <p class="muted" style="font-size:1.02rem">We take every complaint seriously and aim to resolve all issues fairly and promptly. Here is our formal complaints process.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container" style="max-width:900px">
+      <div class="grid-2" style="gap:40px;align-items:start">
+        <div>
+          <h3 class="h3" style="margin-bottom:20px">How to submit a complaint</h3>
+          <div class="step-card-h"><div class="step-n">1</div><div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Contact Support First</h4><p style="font-size:.8rem;color:var(--muted)">Most issues can be resolved quickly by contacting our support team via live chat or email at complaints@protrade.com.</p></div></div>
+          <div class="step-card-h"><div class="step-n">2</div><div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Formal Complaint</h4><p style="font-size:.8rem;color:var(--muted)">If unresolved, submit a formal complaint in writing to our Compliance department. Include your account number, details and any evidence.</p></div></div>
+          <div class="step-card-h"><div class="step-n">3</div><div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Acknowledgement</h4><p style="font-size:.8rem;color:var(--muted)">You will receive written acknowledgement within 3 business days with a reference number and initial assessment.</p></div></div>
+          <div class="step-card-h"><div class="step-n">4</div><div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Resolution</h4><p style="font-size:.8rem;color:var(--muted)">We aim to resolve all complaints within 15 business days. Complex cases may take up to 45 days with regular updates provided.</p></div></div>
+          <div class="step-card-h"><div class="step-n">5</div><div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:4px">Regulatory Escalation</h4><p style="font-size:.8rem;color:var(--muted)">If still unsatisfied, you may escalate to the FSCA (Financial Sector Conduct Authority) who oversees our operations.</p></div></div>
+          <div style="margin-top:24px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2)">
+            <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Complaints Contact</div>
+            <div style="font-size:.83rem;font-weight:600;margin-bottom:3px">complaints@protrade.com</div>
+            <div style="font-size:.78rem;color:var(--muted)">Compliance Department<br>14 Adderley Street, Cape Town, 8001</div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 class="h3" style="margin-bottom:6px">Submit a Complaint</h3>
+          <p class="muted" style="font-size:.83rem;margin-bottom:26px">Please provide as much detail as possible to help us investigate efficiently.</p>
+          <div class="form-group"><label>Account Number</label><input type="text" placeholder="e.g. PT-12345678"></div>
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="As registered on your account"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="Account email address"></div>
+          <div class="form-group"><label>Complaint Type</label>
+            <select><option>Execution issue</option><option>Withdrawal delay</option><option>Account access</option><option>Incorrect charges</option><option>Advice/recommendation</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Description</label><textarea placeholder="Please describe your complaint in detail, including dates, amounts and transaction IDs where applicable..." style="min-height:140px"></textarea></div>
+          <button class="btn btn-primary btn-full" onclick="showToast('📋','Complaint submitted','Reference number PT-2026-'+Math.floor(Math.random()*99999)+' has been assigned.')">Submit Formal Complaint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: MARKETS (template used for all 6)
+════════════════════════════ -->
+<div id="page-markets-forex" class="page"></div>
+<div id="page-markets-crypto" class="page"></div>
+<div id="page-markets-indices" class="page"></div>
+<div id="page-markets-commodities" class="page"></div>
+<div id="page-markets-metals" class="page"></div>
+<div id="page-markets-shares" class="page"></div>
+
+<!-- ════════════════════════════
+     PAGE: PLATFORM
+════════════════════════════ -->
+<div id="page-platform" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-blue">Platform</div>
+      <h1 class="h1" style="margin-bottom:16px">ProTrade <span class="grad-text">WebTrader</span></h1>
+      <p class="muted" style="max-width:540px;font-size:1.02rem;margin-bottom:32px">A professional-grade trading platform accessible from any browser. No downloads, no installations — just powerful trading tools at your fingertips.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="showToast('🖥️','WebTrader','Opening ProTrade WebTrader...')">Open WebTrader</button>
+        <button class="btn btn-outline btn-lg" onclick="handleDemo()">Try Demo Free</button>
+      </div>
+      <div class="stats-row">
+        <div><div class="stat-v">&lt;50ms</div><div class="stat-l">Execution Speed</div></div>
+        <div><div class="stat-v">99.9%</div><div class="stat-l">Platform Uptime</div></div>
+        <div><div class="stat-v">160+</div><div class="stat-l">Instruments</div></div>
+        <div><div class="stat-v">50+</div><div class="stat-l">Indicators</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-header center"><div class="tag tag-blue" style="margin:0 auto 18px">Features</div><h2 class="h2" style="margin-bottom:12px">Everything you need to trade</h2><p class="muted">Built with the tools professional traders rely on daily.</p></div>
+      <div class="grid-3">
+        <div class="platform-feature"><div class="pf-icon">⚡</div><h3 class="h3" style="margin-bottom:8px">Lightning Execution</h3><p class="muted" style="font-size:.83rem">Sub-50ms order execution. Market, limit, stop, and trailing orders with one-click entry and exit.</p></div>
+        <div class="platform-feature"><div class="pf-icon" style="background:var(--gold3);border-color:rgba(232,184,75,.2)">📊</div><h3 class="h3" style="margin-bottom:8px">Advanced Charting</h3><p class="muted" style="font-size:.83rem">50+ technical indicators, 10 chart types, multiple timeframes, and drawing tools.</p></div>
+        <div class="platform-feature"><div class="pf-icon" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2)">🛡️</div><h3 class="h3" style="margin-bottom:8px">Risk Controls</h3><p class="muted" style="font-size:.83rem">Stop Loss, Take Profit, Trailing Stop. Margin alerts and automatic position protection.</p></div>
+        <div class="platform-feature"><div class="pf-icon" style="background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.2)">📱</div><h3 class="h3" style="margin-bottom:8px">Mobile Trading</h3><p class="muted" style="font-size:.83rem">Full-featured mobile experience. Trade from anywhere on iOS, Android, or any browser.</p></div>
+        <div class="platform-feature"><div class="pf-icon" style="background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2)">🔔</div><h3 class="h3" style="margin-bottom:8px">Smart Alerts</h3><p class="muted" style="font-size:.83rem">Price alerts, economic event notifications, and trade confirmations via email, SMS, or push.</p></div>
+        <div class="platform-feature"><div class="pf-icon">📰</div><h3 class="h3" style="margin-bottom:8px">Market News</h3><p class="muted" style="font-size:.83rem">Real-time news feed integrated with Reuters and Trading Central. Stay informed instantly.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:56px">
+        <div>
+          <h3 class="h3" style="margin-bottom:20px">Technical Specifications</h3>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:0 24px">
+            <div class="platform-spec"><span class="spec-label">Execution Speed</span><span class="spec-val" style="color:var(--green)">&lt; 50ms</span></div>
+            <div class="platform-spec"><span class="spec-label">Platform Uptime SLA</span><span class="spec-val">99.9%</span></div>
+            <div class="platform-spec"><span class="spec-label">Chart Timeframes</span><span class="spec-val">M1 – MN</span></div>
+            <div class="platform-spec"><span class="spec-label">Technical Indicators</span><span class="spec-val">50+</span></div>
+            <div class="platform-spec"><span class="spec-label">Chart Types</span><span class="spec-val">10</span></div>
+            <div class="platform-spec"><span class="spec-label">Simultaneous Positions</span><span class="spec-val">Unlimited</span></div>
+            <div class="platform-spec"><span class="spec-label">Order Types</span><span class="spec-val">Market, Limit, Stop, Trailing</span></div>
+            <div class="platform-spec"><span class="spec-label">Mobile Apps</span><span class="spec-val">iOS & Android</span></div>
+            <div class="platform-spec"><span class="spec-label">API Access</span><span class="spec-val">REST & WebSocket</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="h3" style="margin-bottom:20px">Demo Account</h3>
+          <div style="background:linear-gradient(135deg,var(--gold3),var(--blue3));border:1px solid rgba(232,184,75,.2);border-radius:var(--r);padding:32px;margin-bottom:20px">
+            <div style="font-size:2.5rem;margin-bottom:12px">🎮</div>
+            <h4 style="font-family:var(--font-d);font-size:1.1rem;font-weight:800;margin-bottom:8px">$100,000 Virtual Funds</h4>
+            <p style="font-size:.83rem;color:var(--muted);margin-bottom:20px">Practice trading in real market conditions with no risk to your capital. The demo environment mirrors our live platform exactly.</p>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px">
+              <li style="font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px"><span style="color:var(--gold)">✓</span>Full platform access</li>
+              <li style="font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px"><span style="color:var(--gold)">✓</span>Real market prices</li>
+              <li style="font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px"><span style="color:var(--gold)">✓</span>No time limit</li>
+              <li style="font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px"><span style="color:var(--gold)">✓</span>Refillable virtual balance</li>
+            </ul>
+            <button class="btn btn-primary btn-full" onclick="handleDemo()">Open Demo Account Free</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: ECONOMIC CALENDAR
+════════════════════════════ -->
+<div id="page-calendar" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-blue">Tools</div>
+      <h1 class="h1" style="margin-bottom:16px">Economic <span class="grad-text">Calendar</span></h1>
+      <p class="muted" style="max-width:520px;font-size:1.02rem">Stay ahead of market-moving events. Track central bank decisions, economic releases and key data that impacts your trades.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:40px;align-items:start">
+        <div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <h3 class="h3">March 2026</h3>
+              <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm">◀</button><button class="btn btn-ghost btn-sm">▶</button></div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><div style="width:8px;height:8px;border-radius:50%;background:#ef4444"></div>High Impact</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><div style="width:8px;height:8px;border-radius:50%;background:#f97316"></div>Medium Impact</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted)"><div style="width:8px;height:8px;border-radius:50%;background:#22c55e"></div>Low Impact</div>
+          </div>
+        </div>
+        <div>
+          <h3 class="h3" style="margin-bottom:16px">Upcoming Events — March 2026</h3>
+          <div id="calEvents"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: CHART ANALYSIS
+════════════════════════════ -->
+<div id="page-charts" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-blue">Tools</div>
+      <h1 class="h1" style="margin-bottom:16px">Chart <span class="grad-text">Analysis</span></h1>
+      <p class="muted" style="max-width:520px;font-size:1.02rem">Professional technical analysis tools. Study price action, apply indicators, and identify trading opportunities with precision.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:40px">
+        <div style="padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;padding:6px 12px;color:var(--white);font-family:var(--font-b);font-size:.8rem;outline:none"><option>EUR/USD</option><option>GBP/USD</option><option>BTC/USD</option><option>Gold XAU</option><option>US30</option></select>
+            <div style="display:flex;gap:4px">
+              <button class="btn btn-ghost btn-sm" style="background:var(--gold3);color:var(--gold);border-color:rgba(232,184,75,.3)">1H</button>
+              <button class="btn btn-ghost btn-sm">4H</button><button class="btn btn-ghost btn-sm">D</button><button class="btn btn-ghost btn-sm">W</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm">📊 Indicators</button><button class="btn btn-ghost btn-sm">🖊 Draw</button><button class="btn btn-primary btn-sm" onclick="openRegister()">Trade Now</button></div>
+        </div>
+        <div style="padding:24px;height:300px;display:flex;align-items:flex-end;gap:2px" id="chartAnalysis"></div>
+      </div>
+      <div class="grid-3">
+        <div class="tool-card tc-blue"><div class="tc-icon">📉</div><h3 class="h3" style="margin-bottom:8px">50+ Indicators</h3><p class="muted" style="font-size:.83rem">RSI, MACD, Bollinger Bands, Moving Averages, Fibonacci retracements and more built-in.</p></div>
+        <div class="tool-card tc-gold"><div class="tc-icon">✏️</div><h3 class="h3" style="margin-bottom:8px">Drawing Tools</h3><p class="muted" style="font-size:.83rem">Trend lines, channels, support/resistance levels, geometric shapes and Fibonacci tools.</p></div>
+        <div class="tool-card tc-green"><div class="tc-icon">📐</div><h3 class="h3" style="margin-bottom:8px">10 Chart Types</h3><p class="muted" style="font-size:.83rem">Candlestick, bar, line, Heikin Ashi, Renko, Point & Figure charts and more.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: TRADING CENTRAL
+════════════════════════════ -->
+<div id="page-trading-central" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-gold">Tools</div>
+      <h1 class="h1" style="margin-bottom:16px">Trading <span class="grad-text">Central</span></h1>
+      <p class="muted" style="max-width:540px;font-size:1.02rem">AI-powered market intelligence. Automated technical analysis, trade recommendations and real-time signals delivered directly to your platform.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:56px">
+        <div class="tool-card tc-gold"><div class="tc-icon">🤖</div><h3 class="h3" style="margin-bottom:8px">Automated Analysis</h3><p class="muted" style="font-size:.83rem">AI scans 160+ instruments 24/7 and generates technical analysis reports updated every 15 minutes.</p></div>
+        <div class="tool-card tc-blue"><div class="tc-icon">🎯</div><h3 class="h3" style="margin-bottom:8px">Trade Signals</h3><p class="muted" style="font-size:.83rem">Buy/sell signals with precise entry points, stop loss and take profit levels for every instrument.</p></div>
+        <div class="tool-card tc-green"><div class="tc-icon">📡</div><h3 class="h3" style="margin-bottom:8px">Real-Time Alerts</h3><p class="muted" style="font-size:.83rem">Instant notifications when your watched instruments reach key technical levels or trigger patterns.</p></div>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--gold3),var(--blue3));border:1px solid rgba(232,184,75,.2);border-radius:var(--r);padding:40px;text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:16px">🎯</div>
+        <h3 class="h3" style="margin-bottom:10px;font-size:1.4rem">Access Trading Central</h3>
+        <p class="muted" style="max-width:440px;margin:0 auto 28px;font-size:.9rem">Trading Central is available exclusively to Gold, Platinum and VIP account holders. Upgrade your account to access AI-powered signals.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" onclick="openRegisterWithAccount('Gold')">Upgrade to Gold</button>
+          <button class="btn btn-outline btn-lg" onclick="openRegister()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PAGE: PARTNERS
+════════════════════════════ -->
+<div id="page-partners" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag tag-gold">Partners</div>
+      <h1 class="h1" style="margin-bottom:16px">Grow with <span class="grad-text">ProTrade</span></h1>
+      <p class="muted" style="max-width:540px;font-size:1.02rem">Join our global network of IBs, affiliates, and white-label partners. Earn competitive commissions by referring clients to ProTrade.</p>
+      <div class="stats-row">
+        <div><div class="stat-v">2,400+</div><div class="stat-l">Active Partners</div></div>
+        <div><div class="stat-v">$12M+</div><div class="stat-l">Commissions Paid</div></div>
+        <div><div class="stat-v">47</div><div class="stat-l">Countries</div></div>
+        <div><div class="stat-v">Real-time</div><div class="stat-l">Tracking Dashboard</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section section-alt">
+    <div class="container">
+      <div class="section-header center"><div class="tag tag-gold" style="margin:0 auto 18px">Programs</div><h2 class="h2" style="margin-bottom:12px">Choose your partnership</h2><p class="muted">Three partnership models tailored to different needs and reach.</p></div>
+      <div class="grid-3">
+        <div class="partner-tier"><div style="font-size:1.8rem;margin-bottom:16px">🔗</div><h3 class="h3" style="margin-bottom:8px">Affiliate</h3><p class="muted" style="font-size:.83rem;margin-bottom:20px">Earn CPA commissions for every client you refer. Perfect for bloggers, educators and content creators.</p><div style="font-size:.72rem;color:var(--muted);margin-bottom:6px">Commission per client</div><div class="commission-bar"><div class="commission-fill" style="width:40%"></div></div><div style="font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:var(--gold);margin-bottom:6px">Up to $600 CPA</div><button class="btn btn-outline btn-full" style="margin-top:16px" onclick="showToast('🔗','Affiliate Program','Loading application form...')">Apply Now</button></div>
+        <div class="partner-tier best"><div style="font-size:1.8rem;margin-bottom:16px">🤝</div><h3 class="h3" style="margin-bottom:8px">Introducing Broker</h3><p class="muted" style="font-size:.83rem;margin-bottom:20px">Earn revenue share on all trades your referred clients make. Best for experienced brokers and advisors.</p><div style="font-size:.72rem;color:var(--muted);margin-bottom:6px">Revenue share</div><div class="commission-bar"><div class="commission-fill" style="width:70%"></div></div><div style="font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:var(--gold);margin-bottom:6px">Up to 50% Rev Share</div><button class="btn btn-primary btn-full" style="margin-top:16px" onclick="showToast('🤝','IB Program','Loading IB application...')">Apply Now</button></div>
+        <div class="partner-tier"><div style="font-size:1.8rem;margin-bottom:16px">🏢</div><h3 class="h3" style="margin-bottom:8px">White Label</h3><p class="muted" style="font-size:.83rem;margin-bottom:20px">Launch your own branded trading platform powered by ProTrade's infrastructure. Full tech support included.</p><div style="font-size:.72rem;color:var(--muted);margin-bottom:6px">Custom agreement</div><div class="commission-bar"><div class="commission-fill" style="width:90%"></div></div><div style="font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:var(--gold);margin-bottom:6px">Custom Terms</div><button class="btn btn-outline btn-full" style="margin-top:16px" onclick="navigate('contact')">Contact Us</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <h3 class="h3" style="margin-bottom:24px;text-align:center">Partner Benefits</h3>
+      <div class="grid-4">
+        <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);text-align:center"><div style="font-size:1.8rem;margin-bottom:10px">💰</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px;font-size:.9rem">Competitive Rates</h4><p style="font-size:.76rem;color:var(--muted)">Industry-leading commission structures with no caps</p></div>
+        <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);text-align:center"><div style="font-size:1.8rem;margin-bottom:10px">📊</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px;font-size:.9rem">Real-Time Tracking</h4><p style="font-size:.76rem;color:var(--muted)">Live dashboard with client stats and earnings</p></div>
+        <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);text-align:center"><div style="font-size:1.8rem;margin-bottom:10px">🎨</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px;font-size:.9rem">Marketing Support</h4><p style="font-size:.76rem;color:var(--muted)">Branded materials, landing pages, and banners</p></div>
+        <div style="padding:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);text-align:center"><div style="font-size:1.8rem;margin-bottom:10px">⚡</div><h4 style="font-family:var(--font-d);font-weight:700;margin-bottom:6px;font-size:.9rem">Fast Payments</h4><p style="font-size:.76rem;color:var(--muted)">Weekly commission payouts, multiple methods</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     MARKET PAGES (will be built by JS)
+════════════════════════════ -->
+
+<script>
+// ════════ TICKER ════════
+const tickerData=[
+  {name:'EUR/USD',price:'1.08432',chg:'+0.18%',up:true},
+  {name:'GBP/USD',price:'1.26710',chg:'-0.09%',up:false},
+  {name:'BTC/USD',price:'67,430',chg:'+2.43%',up:true},
+  {name:'Gold',price:'2,341.50',chg:'+0.62%',up:true},
+  {name:'US30',price:'38,450',chg:'+0.31%',up:true},
+  {name:'Crude Oil',price:'78.92',chg:'-0.44%',up:false},
+  {name:'ETH/USD',price:'3,218',chg:'+1.77%',up:true},
+  {name:'USD/JPY',price:'151.820',chg:'-0.12%',up:false},
+  {name:'NAS100',price:'17,840',chg:'+0.55%',up:true},
+  {name:'Silver',price:'27.84',chg:'+1.02%',up:true},
+];
+const tt=document.getElementById('tickerTrack');
+[...tickerData,...tickerData].forEach(t=>{
+  tt.innerHTML+=`<span class="ticker-item"><span class="t-name">${t.name}</span><span class="t-price">${t.price}</span><span class="${t.up?'t-up':'t-dn'}">${t.chg}</span></span>`;
+});
+
+// ════════ BAR CHART ════════
+function buildBarChart(id){
+  const c=document.getElementById(id);
+  if(!c)return;
+  const h=[40,65,50,80,45,70,55,90,60,75,45,85,70,95,65,80,50,70,85,95,60,100,80,90,70,85,95,110,80,100];
+  h.forEach(v=>{const b=document.createElement('div');b.className='bar';b.style.height=(v*.9)+'px';b.style.opacity=(0.3+(v/110)*.7).toFixed(2);c.appendChild(b);});
+  let g=true;
+  setInterval(()=>{const bars=c.querySelectorAll('.bar');const last=bars[bars.length-1];const cur=parseInt(last.style.height);last.style.height=(g?cur+2:cur-2)+'px';if(cur>108)g=false;if(cur<70)g=true;},220);
+}
+buildBarChart('barChartHome');
+
+// ════════ CHART ANALYSIS visual ════════
+function buildAnalysisChart(){
+  const c=document.getElementById('chartAnalysis');
+  if(!c)return;
+  const bars=[55,70,48,88,65,92,72,58,80,95,68,85,78,62,90,74,55,88,96,70,84,60,92,78,86,65,100,88,95,76,90,104,88,96,110,94,88,106,98,86];
+  bars.forEach((h,i)=>{
+    const isUp=i%3!==1;
+    const b=document.createElement('div');b.className='bar';
+    b.style.height=(h*2.2)+'px';b.style.flex='1';b.style.maxWidth='20px';
+    b.style.background=`linear-gradient(180deg,${isUp?'var(--green)':'var(--red)'},${isUp?'rgba(34,197,94,.2)':'rgba(239,68,68,.2)'})`;
+    c.appendChild(b);
+  });
+}
+buildAnalysisChart();
+
+// ════════ CALENDAR ════════
+function buildCalendar(){
+  const grid=document.getElementById('calGrid');
+  if(!grid)return;
+  const days=['Mo','Tu','We','Th','Fr','Sa','Su'];
+  days.forEach(d=>{grid.innerHTML+=`<div class="cal-day-name">${d}</div>`;});
+  const highDays=[3,10,18,19,25];
+  const today=11;
+  for(let s=0;s<5;s++)grid.innerHTML+=`<div></div>`; // offset for March 2026 (starts Saturday)
+  for(let d=1;d<=31;d++){
+    const isToday=d===today;
+    const hasEv=highDays.includes(d)||[5,12,20,26].includes(d);
+    grid.innerHTML+=`<div class="cal-day${isToday?' today':''}${hasEv?' has-event':''}">${d}</div>`;
+  }
+  // Events
+  const ev=document.getElementById('calEvents');
+  if(!ev)return;
+  const events=[
+    {time:'08:30',name:'US Non-Farm Payrolls',curr:'USD',impact:'high'},
+    {time:'10:00',name:'ECB Interest Rate Decision',curr:'EUR',impact:'high'},
+    {time:'13:30',name:'US CPI y/y',curr:'USD',impact:'high'},
+    {time:'08:30',name:'UK GDP m/m',curr:'GBP',impact:'med'},
+    {time:'09:00',name:'Eurozone PMI',curr:'EUR',impact:'med'},
+    {time:'14:00',name:'US Fed Chair Speech',curr:'USD',impact:'high'},
+    {time:'02:30',name:'China Trade Balance',curr:'CNY',impact:'med'},
+    {time:'08:30',name:'US Retail Sales m/m',curr:'USD',impact:'med'},
+    {time:'12:00',name:'OPEC Meeting',curr:'OIL',impact:'high'},
+    {time:'08:30',name:'Canada CPI',curr:'CAD',impact:'low'},
+  ];
+  events.forEach(e=>{
+    ev.innerHTML+=`<div class="event-item"><div class="event-dot ev-${e.impact}"></div><span class="ev-time">${e.time}</span><span class="ev-name">${e.name}</span><span class="ev-curr">${e.curr}</span></div>`;
+  });
+}
+
+// ════════ FAQ DATA ════════
+const faqs=[
+  {q:'How do I open a trading account?',a:'Opening an account takes under 2 minutes. Click "Create Account", fill in your personal details, verify your identity with a government-issued ID and proof of address, and your account will be activated instantly.',cat:'accounts'},
+  {q:'What is the minimum deposit?',a:'The minimum deposit depends on your account type. Classic accounts require just $250, Silver $1,000, Gold $5,000, Platinum $25,000, and VIP $100,000.',cat:'accounts'},
+  {q:'What documents are required for verification?',a:'To comply with KYC regulations, we require: (1) Government-issued photo ID (passport or national ID card), and (2) Proof of residence dated within 3 months (utility bill or bank statement).',cat:'accounts'},
+  {q:'What is CFD trading?',a:'A Contract for Difference (CFD) is a financial derivative that allows you to speculate on the price movement of assets without owning the underlying asset. You profit if the asset moves in the direction you predicted.',cat:'trading'},
+  {q:'What leverage does ProTrade offer?',a:'Leverage ranges from 1:200 on Classic accounts up to 1:400 on Gold, Platinum and VIP accounts. Cryptocurrency leverage is 1:10. Leverage amplifies both gains and losses.',cat:'trading'},
+  {q:'What are spreads and how do they work?',a:'A spread is the difference between the buy (ask) and sell (bid) price. This is our primary cost of trading — there are no additional commissions. EUR/USD spreads start from 1.2 pips on standard accounts.',cat:'trading'},
+  {q:'How do I deposit funds?',a:'We accept bank transfers, credit/debit cards (Visa & Mastercard), and various e-wallets. Deposits are typically credited instantly for cards and e-wallets, and within 1-2 business days for bank transfers.',cat:'funds'},
+  {q:'How long do withdrawals take?',a:'Withdrawals are processed within 24 hours on business days. Card and e-wallet withdrawals reach your account in 1-3 business days. Bank transfers take 3-5 business days.',cat:'funds'},
+  {q:'Are there fees on deposits or withdrawals?',a:'ProTrade does not charge fees on deposits. For withdrawals, there is no fee for amounts above $50. A nominal processing fee may apply to smaller withdrawal amounts.',cat:'funds'},
+  {q:'What platform does ProTrade use?',a:'ProTrade uses our proprietary WebTrader platform, accessible from any browser without downloads. It includes advanced charting, 50+ indicators, multiple order types, and full risk management tools.',cat:'platform'},
+  {q:'Is there a mobile app?',a:'Yes, ProTrade is available on iOS and Android. The mobile app includes all features of the desktop platform including full charting, trading, and account management.',cat:'platform'},
+  {q:'Is ProTrade regulated?',a:'Yes. ProTrade Markets is regulated by the Financial Sector Conduct Authority (FSCA) in South Africa. All client funds are held in segregated accounts at tier-1 banks, separate from company funds.',cat:'regulation'},
+  {q:'Are client funds protected?',a:'Client funds are fully segregated from company operating funds and held at top-tier banking institutions. This ensures your funds are protected even in the unlikely event of ProTrade facing financial difficulties.',cat:'regulation'},
+];
+function buildFaq(cat='all'){
+  const container=document.getElementById('faqList');
+  if(!container)return;
+  container.innerHTML='';
+  faqs.filter(f=>cat==='all'||f.cat===cat).forEach((f,i)=>{
+    container.innerHTML+=`<div class="faq-item" id="faq-${i}"><div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><div class="faq-chevron">▼</div></div><div class="faq-a">${f.a}</div></div>`;
+  });
+}
+function toggleFaq(i){document.getElementById('faq-'+i).classList.toggle('open')}
+function filterFaq(cat,btn){
+  document.querySelectorAll('.faq-cat').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildFaq(cat);
+}
+
+// ════════ MARKET PAGES ════════
+const marketConfigs={
+  forex:{icon:'💱',name:'Forex',color:'rgba(232,184,75,.1)',colorBorder:'rgba(232,184,75,.2)',tag:'tag-gold',desc:'Trade the world\'s most liquid market. Access 50+ currency pairs including majors, minors and exotics with ultra-tight spreads and deep liquidity.',instruments:[
+    {sym:'EUR/USD',bid:'1.08421',ask:'1.08443',spread:'2.2',chg:'+0.18%',up:true,leverage:'1:400'},
+    {sym:'GBP/USD',bid:'1.26698',ask:'1.26722',spread:'2.4',chg:'-0.09%',up:false,leverage:'1:400'},
+    {sym:'USD/JPY',bid:'151.810',ask:'151.830',spread:'2.0',chg:'-0.12%',up:false,leverage:'1:400'},
+    {sym:'USD/CHF',bid:'0.89140',ask:'0.89165',spread:'2.5',chg:'+0.04%',up:true,leverage:'1:400'},
+    {sym:'AUD/USD',bid:'0.65210',ask:'0.65238',spread:'2.8',chg:'-0.22%',up:false,leverage:'1:400'},
+    {sym:'USD/CAD',bid:'1.36420',ask:'1.36450',spread:'3.0',chg:'+0.11%',up:true,leverage:'1:400'},
+    {sym:'NZD/USD',bid:'0.60120',ask:'0.60152',spread:'3.2',chg:'-0.08%',up:false,leverage:'1:400'},
+    {sym:'EUR/GBP',bid:'0.85540',ask:'0.85570',spread:'3.0',chg:'+0.27%',up:true,leverage:'1:400'},
+    {sym:'USD/MXN',bid:'17.2400',ask:'17.2450',spread:'5.0',chg:'+0.35%',up:true,leverage:'1:200'},
+    {sym:'USD/ZAR',bid:'18.8200',ask:'18.8280',spread:'8.0',chg:'+0.42%',up:true,leverage:'1:200'},
+  ],stats:[{v:'50+',l:'Currency Pairs'},{v:'1.2 pip',l:'Min. Spread'},{v:'1:400',l:'Max Leverage'},{v:'24/5',l:'Trading Hours'}]},
+  crypto:{icon:'₿',name:'Cryptocurrency',color:'rgba(26,111,255,.1)',colorBorder:'rgba(26,111,255,.2)',tag:'tag-blue',desc:'Speculate on Bitcoin, Ethereum, and 20+ altcoins with leverage. No crypto wallet needed — trade price movements as CFDs.',instruments:[
+    {sym:'BTC/USD',bid:'67,380',ask:'67,480',spread:'100',chg:'+2.43%',up:true,leverage:'1:10'},
+    {sym:'ETH/USD',bid:'3,213',ask:'3,223',spread:'10',chg:'+1.77%',up:true,leverage:'1:10'},
+    {sym:'XRP/USD',bid:'0.5820',ask:'0.5835',spread:'0.0015',chg:'+3.12%',up:true,leverage:'1:10'},
+    {sym:'SOL/USD',bid:'162.40',ask:'162.90',spread:'0.50',chg:'+4.21%',up:true,leverage:'1:10'},
+    {sym:'BNB/USD',bid:'594.20',ask:'595.80',spread:'1.60',chg:'+0.88%',up:true,leverage:'1:10'},
+    {sym:'ADA/USD',bid:'0.4412',ask:'0.4426',spread:'0.0014',chg:'-1.04%',up:false,leverage:'1:10'},
+    {sym:'DOGE/USD',bid:'0.1382',ask:'0.1390',spread:'0.0008',chg:'+5.67%',up:true,leverage:'1:10'},
+    {sym:'AVAX/USD',bid:'34.62',ask:'34.80',spread:'0.18',chg:'+2.95%',up:true,leverage:'1:10'},
+  ],stats:[{v:'20+',l:'Cryptos'},{v:'1:10',l:'Max Leverage'},{v:'24/7',l:'Trading Hours'},{v:'$100',l:'Min. Spread BTC'}]},
+  indices:{icon:'📊',name:'Indices',color:'rgba(168,85,247,.1)',colorBorder:'rgba(168,85,247,.2)',tag:'tag-blue',desc:'Trade baskets of top companies with major global indices. Gain broad market exposure without picking individual stocks.',instruments:[
+    {sym:'US30',bid:'38,440',ask:'38,460',spread:'20',chg:'+0.31%',up:true,leverage:'1:200'},
+    {sym:'NAS100',bid:'17,835',ask:'17,845',spread:'10',chg:'+0.55%',up:true,leverage:'1:200'},
+    {sym:'S&P500',bid:'5,118',ask:'5,121',spread:'3',chg:'+0.28%',up:true,leverage:'1:200'},
+    {sym:'DAX40',bid:'17,980',ask:'17,992',spread:'12',chg:'+0.18%',up:true,leverage:'1:200'},
+    {sym:'FTSE100',bid:'7,840',ask:'7,845',spread:'5',chg:'-0.12%',up:false,leverage:'1:200'},
+    {sym:'CAC40',bid:'8,012',ask:'8,017',spread:'5',chg:'+0.22%',up:true,leverage:'1:200'},
+    {sym:'ASX200',bid:'7,680',ask:'7,685',spread:'5',chg:'+0.14%',up:true,leverage:'1:200'},
+    {sym:'NIKKEI',bid:'39,420',ask:'39,440',spread:'20',chg:'+0.44%',up:true,leverage:'1:100'},
+  ],stats:[{v:'30+',l:'Indices'},{v:'1:200',l:'Max Leverage'},{v:'$20',l:'Min. Spread US30'},{v:'24/5',l:'Trading Hours'}]},
+  commodities:{icon:'🛢️',name:'Commodities',color:'rgba(245,158,11,.1)',colorBorder:'rgba(245,158,11,.2)',tag:'tag-gold',desc:'Trade CFDs on oil, natural gas, and agricultural commodities. Capitalize on global supply and demand dynamics.',instruments:[
+    {sym:'Crude Oil WTI',bid:'78.88',ask:'78.96',spread:'0.08',chg:'-0.44%',up:false,leverage:'1:100'},
+    {sym:'Brent Crude',bid:'83.20',ask:'83.29',spread:'0.09',chg:'-0.38%',up:false,leverage:'1:100'},
+    {sym:'Natural Gas',bid:'1.842',ask:'1.854',spread:'0.012',chg:'+1.20%',up:true,leverage:'1:100'},
+    {sym:'Corn',bid:'448.5',ask:'449.5',spread:'1.0',chg:'-0.88%',up:false,leverage:'1:50'},
+    {sym:'Wheat',bid:'534.0',ask:'535.5',spread:'1.5',chg:'+0.56%',up:true,leverage:'1:50'},
+    {sym:'Soybeans',bid:'1,148',ask:'1,149',spread:'1',chg:'-0.22%',up:false,leverage:'1:50'},
+    {sym:'Cotton',bid:'78.40',ask:'78.65',spread:'0.25',chg:'+0.32%',up:true,leverage:'1:50'},
+  ],stats:[{v:'15+',l:'Commodities'},{v:'1:100',l:'Max Leverage (Oil)'},{v:'24/5',l:'Trading Hours'},{v:'Low',l:'Spreads'}]},
+  metals:{icon:'🏆',name:'Metals',color:'rgba(34,197,94,.1)',colorBorder:'rgba(34,197,94,.2)',tag:'tag-green',desc:'Safe-haven assets and industrial metals. Gold, Silver, Platinum and more with competitive spreads and high leverage.',instruments:[
+    {sym:'XAU/USD (Gold)',bid:'2,341.10',ask:'2,341.90',spread:'0.80',chg:'+0.62%',up:true,leverage:'1:200'},
+    {sym:'XAG/USD (Silver)',bid:'27.820',ask:'27.855',spread:'0.035',chg:'+1.02%',up:true,leverage:'1:100'},
+    {sym:'XPT/USD (Platinum)',bid:'1,012.0',ask:'1,013.5',spread:'1.50',chg:'+0.34%',up:true,leverage:'1:100'},
+    {sym:'XPD/USD (Palladium)',bid:'1,045.0',ask:'1,047.5',spread:'2.50',chg:'-0.88%',up:false,leverage:'1:50'},
+    {sym:'Copper',bid:'4.142',ask:'4.146',spread:'0.004',chg:'+0.55%',up:true,leverage:'1:100'},
+    {sym:'Aluminium',bid:'2,288',ask:'2,292',spread:'4',chg:'-0.14%',up:false,leverage:'1:50'},
+  ],stats:[{v:'8',l:'Metals'},{v:'$0.80',l:'Gold Spread'},{v:'1:200',l:'Gold Leverage'},{v:'24/5',l:'Trading Hours'}]},
+  shares:{icon:'🏢',name:'Shares',color:'rgba(239,68,68,.1)',colorBorder:'rgba(239,68,68,.2)',tag:'tag-blue',desc:'CFDs on the world\'s biggest companies. Apple, Tesla, Amazon and 400+ more without needing a brokerage account.',instruments:[
+    {sym:'AAPL (Apple)',bid:'185.40',ask:'185.52',spread:'0.12',chg:'+1.22%',up:true,leverage:'1:20'},
+    {sym:'TSLA (Tesla)',bid:'248.60',ask:'248.90',spread:'0.30',chg:'+2.88%',up:true,leverage:'1:20'},
+    {sym:'AMZN (Amazon)',bid:'192.80',ask:'193.00',spread:'0.20',chg:'+0.74%',up:true,leverage:'1:20'},
+    {sym:'MSFT (Microsoft)',bid:'412.30',ask:'412.55',spread:'0.25',chg:'+0.55%',up:true,leverage:'1:20'},
+    {sym:'NVDA (Nvidia)',bid:'876.50',ask:'877.20',spread:'0.70',chg:'+3.44%',up:true,leverage:'1:20'},
+    {sym:'GOOGL (Alphabet)',bid:'175.20',ask:'175.40',spread:'0.20',chg:'+0.38%',up:true,leverage:'1:20'},
+    {sym:'META (Meta)',bid:'512.40',ask:'512.80',spread:'0.40',chg:'+1.12%',up:true,leverage:'1:20'},
+    {sym:'BRK.B (Berkshire)',bid:'385.60',ask:'385.90',spread:'0.30',chg:'-0.14%',up:false,leverage:'1:20'},
+    {sym:'JPM (JP Morgan)',bid:'198.40',ask:'198.65',spread:'0.25',chg:'+0.44%',up:true,leverage:'1:20'},
+    {sym:'V (Visa)',bid:'274.80',ask:'275.05',spread:'0.25',chg:'+0.28%',up:true,leverage:'1:20'},
+  ],stats:[{v:'400+',l:'Shares'},{v:'1:20',l:'Max Leverage'},{v:'Low',l:'Commission'},{v:'US & EU',l:'Exchanges'}]},
+};
+
+function buildMarketPage(key){
+  const cfg=marketConfigs[key];
+  if(!cfg)return;
+  const el=document.getElementById('page-markets-'+key);
+  if(!el||el.innerHTML.trim())return;
+  el.innerHTML=`
+  <div class="page-hero">
+    <div class="container">
+      <div class="tag ${cfg.tag}">${cfg.name} Markets</div>
+      <h1 class="h1" style="margin-bottom:16px"><span style="font-size:1.2em">${cfg.icon}</span> Trade <span class="grad-text">${cfg.name}</span></h1>
+      <p class="muted" style="max-width:560px;font-size:1.02rem;margin-bottom:32px">${cfg.desc}</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-lg" onclick="openRegister()">Start Trading ${cfg.name}</button>
+        <button class="btn btn-outline btn-lg" onclick="handleDemo()">Try Demo Free</button>
+      </div>
+      <div class="stats-row">${cfg.stats.map(s=>`<div><div class="stat-v">${s.v}</div><div class="stat-l">${s.l}</div></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="section section-alt">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+        <h2 class="h2" style="font-size:1.5rem">${cfg.name} Instruments</h2>
+        <span style="font-size:.78rem;color:var(--muted)">Prices update in real time · Spreads from market open</span>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;overflow-x:auto">
+        <table class="market-table" style="width:100%;min-width:560px">
+          <thead><tr><th>Symbol</th><th>Bid</th><th>Ask</th><th>Spread</th><th>Change</th><th>Leverage</th><th></th></tr></thead>
+          <tbody>${cfg.instruments.map(i=>`<tr>
+            <td><span class="sym">${i.sym}</span></td>
+            <td>${i.bid}</td><td>${i.ask}</td>
+            <td><span class="spread-badge">${i.spread}</span></td>
+            <td style="color:${i.up?'var(--green)':'var(--red)'};font-weight:600">${i.up?'▲':'▼'} ${i.chg}</td>
+            <td style="color:var(--muted);font-size:.78rem">${i.leverage}</td>
+            <td><button class="btn btn-primary btn-sm" onclick="openRegister()">Trade</button></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="h2" style="margin-bottom:12px">Ready to trade <span class="grad-text">${cfg.name}?</span></h2>
+        <p class="muted" style="margin:0 auto 28px;max-width:400px">Open a free account and get instant access to all ${cfg.name} instruments.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary btn-lg" onclick="openRegister()">Open Free Account</button>
+          <button class="btn btn-outline btn-lg" onclick="handleDemo()">Try Demo First</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════ ROUTING ════════
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(!el){showToast('🚧','Coming Soon','This page is being built.');return;}
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeDrop();
+  // lazy-build pages
+  if(page.startsWith('markets-'))buildMarketPage(page.replace('markets-',''));
+  if(page==='faq')buildFaq();
+  if(page==='calendar')buildCalendar();
+  // update active nav
+  document.querySelectorAll('.nav-links a,.nav-links button,.mob-link').forEach(a=>{
+    a.classList.remove('active-nav');
+  });
+}
+
+// ════════ DROPDOWN ════════
+function toggleDrop(el){
+  const li=el.closest('.has-drop');
+  const wasOpen=li.classList.contains('open');
+  closeDrop();
+  if(!wasOpen)li.classList.add('open');
+}
+function closeDrop(){document.querySelectorAll('.has-drop.open').forEach(d=>d.classList.remove('open'));}
+document.addEventListener('click',e=>{if(!e.target.closest('.has-drop')&&!e.target.closest('.dropdown'))closeDrop();});
+
+// ════════ MOBILE ════════
+function toggleMobile(){
+  const drawer=document.getElementById('mobileDrawer');
+  const btn=document.getElementById('hamburgerBtn');
+  drawer.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow=drawer.classList.contains('open')?'hidden':'';
+}
+function closeMobile(){
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ════════ MODAL ════════
+function openModal(){document.getElementById('modalOverlay').classList.add('active');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('active');document.body.style.overflow='';}
+function openLogin(){switchTab('login');openModal();}
+function openRegister(){switchTab('register');openModal();}
+function openRegisterWithAccount(tier){
+  switchTab('register');openModal();
+  const sel=document.getElementById('regType');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].text.startsWith(tier)){sel.selectedIndex=i;break;}}
+}
+function switchTab(tab){
+  ['loginPanel','registerPanel'].forEach((p,i)=>{
+    document.getElementById(p).classList[i===(tab==='login'?0:1)?'add':'remove']('active');
+  });
+  document.querySelectorAll('.modal-tab').forEach((t,i)=>{
+    t.classList[i===(tab==='login'?0:1)?'add':'remove']('active');
+  });
+}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function handleLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value.trim();
+  if(!email||!pass){shakeModal();showToast('⚠️','Missing fields','Please enter your email and password.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){shakeModal();showToast('⚠️','Invalid email','Please enter a valid email address.');return;}
+  closeModal();showToast('✅','Login successful','Welcome back to ProTrade!');
+}
+function handleRegister(){
+  const fn=document.getElementById('regFirst').value.trim();
+  const ln=document.getElementById('regLast').value.trim();
+  const em=document.getElementById('regEmail').value.trim();
+  const pw=document.getElementById('regPass').value.trim();
+  const agreed=document.getElementById('agreeTerms').checked;
+  if(!fn||!ln||!em||!pw){shakeModal();showToast('⚠️','Missing fields','Please fill in all required fields.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){shakeModal();showToast('⚠️','Invalid email','Enter a valid email address.');return;}
+  if(pw.length<8){shakeModal();showToast('⚠️','Password too short','Minimum 8 characters required.');return;}
+  if(!agreed){shakeModal();showToast('⚠️','Terms required','Please agree to the Terms & Conditions.');return;}
+  closeModal();showToast('🎉','Account created!',`Welcome to ProTrade, ${fn}!`);
+}
+function handleDemo(){closeModal();showToast('🎮','Demo Account','Loading your $100,000 virtual demo account...');}
+function shakeModal(){
+  const m=document.getElementById('modal');
+  m.style.animation='none';m.offsetHeight;
+  m.style.animation='shake .4s ease';
+  setTimeout(()=>m.style.animation='',400);
+}
+
+// ════════ TOAST ════════
+let toastTimer=null;
+function showToast(icon,msg,sub){
+  const t=document.getElementById('toast');
+  document.getElementById('toastIcon').textContent=icon;
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastSub').textContent=sub||'';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3600);
+}
+</script>
+</body>
+</html>
